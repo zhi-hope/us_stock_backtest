@@ -3,10 +3,7 @@ matplotlib.use('Agg') # 使用非交互式后端
 import matplotlib.pyplot as plt
 import pandas as pd
 import os
-
-# 设置中文字体
-plt.rcParams['font.sans-serif'] = ['WenQuanYi Zen Hei']
-plt.rcParams['axes.unicode_minus'] = False  # 解决负号显示问题
+import matplotlib.font_manager as fm
 
 def plot_results(all_results: list[dict], ticker: str, output_dir: str = '/root/python/us_stock_backtest/charts'):
     """
@@ -20,6 +17,13 @@ def plot_results(all_results: list[dict], ticker: str, output_dir: str = '/root/
     if not all_results:
         print("没有要绘制的结果。")
         return
+
+    # --- Font setup ---
+    font_path = '/usr/share/fonts/truetype/wqy/wqy-zenhei.ttc'
+    if os.path.exists(font_path):
+        prop = fm.FontProperties(fname=font_path)
+    else:
+        prop = fm.FontProperties() # Fallback to default font
 
     # 创建一个适合绘图的DataFrame
     plot_data = []
@@ -69,11 +73,23 @@ def plot_results(all_results: list[dict], ticker: str, output_dir: str = '/root/
     pivot_df.plot(ax=ax, marker='o', linestyle='-', markersize=4)
 
     # 格式化
-    ax.set_title(f'{ticker} 的回测结果: 持有期回报', fontsize=16)
-    ax.set_xlabel('购买日期', fontsize=12)
-    ax.set_ylabel('回报 (%)', fontsize=12)
-    ax.legend(title='持有期')
+    ax.set_title(f'{ticker} 的回测结果: 持有期回报', fontsize=16, fontproperties=prop)
+    ax.set_xlabel('购买日期', fontsize=12, fontproperties=prop)
+    ax.set_ylabel('回报 (%)', fontsize=12, fontproperties=prop)
+    
+    legend = ax.legend(title='持有期')
+    for text in legend.get_texts():
+        text.set_fontproperties(prop)
+    if legend.get_title():
+        legend.get_title().set_fontproperties(prop)
+
     ax.grid(True)
+    
+    for label in ax.get_xticklabels():
+        label.set_fontproperties(prop)
+    for label in ax.get_yticklabels():
+        label.set_fontproperties(prop)
+        
     plt.xticks(rotation=45)
     plt.tight_layout()
 
