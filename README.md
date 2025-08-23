@@ -15,7 +15,7 @@
 
 1.  **克隆代码库:**
     ```bash
-    git clone <repository-url>
+    git clone https://github.com/zhi-hope/us_stock_backtest
     cd us_stock_backtest
     ```
 
