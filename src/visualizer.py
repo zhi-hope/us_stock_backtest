@@ -64,7 +64,7 @@ def plot_results(all_results: list[dict], ticker: str, output_dir: str = '/root/
     fig, ax = plt.subplots(figsize=(15, 8))
 
     # 将DataFrame转换为以持有期为列的格式
-    pivot_df = df.pivot(index='buy_date', columns='period', values='return_pct')
+    pivot_df = df.groupby(['buy_date', 'period'])['return_pct'].mean().unstack()
     
     # 定义一个一致的周期顺序
     period_order = sorted(df['period'].unique(), key=lambda x: (int(x.split()[0]), x.split()[1]))
@@ -131,4 +131,4 @@ if __name__ == '__main__':
             ]
         }
     ]
-    plot_results(sample_results, ticker='SAMPLE', output_dir='../../charts')
+    plot_results(sample_results, ticker='SAMPLE', output_dir='../charts')

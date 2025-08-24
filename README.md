@@ -38,6 +38,44 @@ python main.py
 2.  对指定的日期范围和持有周期进行回测。
 3.  在 `charts/` 目录中生成并保存结果图表。
 
+### 命令行参数
+
+现在支持通过命令行参数灵活配置回测参数：
+
+```bash
+python main.py [-h] [-t TICKER] [--data-start DATA_START]
+               [--data-end DATA_END] [--backtest-start BACKTEST_START]
+               [--backtest-end BACKTEST_END] [--output-dir OUTPUT_DIR] [-v]
+               [--freq FREQ]
+```
+
+#### 参数说明:
+
+- `-t TICKER`, `--ticker TICKER`: 股票代码 (默认: TQQQ)
+- `--data-start DATA_START`: 数据获取开始日期 (格式: YYYY-MM-DD, 默认: 2000-01-01)
+- `--data-end DATA_END`: 数据获取结束日期 (格式: YYYY-MM-DD, 默认: 今天)
+- `--backtest-start BACKTEST_START`: 回测开始日期 (格式: YYYY-MM-DD, 默认: 2005-01-01)
+- `--backtest-end BACKTEST_END`: 回测结束日期 (格式: YYYY-MM-DD, 默认: 2014-01-01)
+- `--output-dir OUTPUT_DIR`: 图表输出目录 (默认: ../charts)
+- `-v`, `--verbose`: 启用详细输出
+- `--freq FREQ`: 回测频率 (默认: QS-JAN)
+
+#### 使用示例:
+
+```bash
+# 回测SPY ETF，使用默认参数
+python main.py -t SPY
+
+# 回测AAPL，自定义时间范围
+python main.py -t AAPL --data-start 2010-01-01 --backtest-start 2015-01-01
+
+# 回测TSLA，启用详细输出
+python main.py -t TSLA -v
+
+# 回测QQQ，指定输出目录
+python main.py -t QQQ --output-dir /tmp/charts
+```
+
 ## 项目结构
 
 ```
